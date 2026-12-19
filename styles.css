@@ -119,6 +119,7 @@ body {
 }
 /* Card Grid */
 .section {
+
  padding: 1.5rem 0 4.5rem;
 }
 .card-grid {
@@ -258,3 +259,12 @@ body {
  font-size: 2.25rem;
  cursor: pointer;
 }
+
+.card-link img,
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Match the dimensions of your other cards */
+  object-fit: contain;   /* Or `contain` if you cannot crop any edges */
+  display: block;
+}
+
