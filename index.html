@@ -41,7 +41,7 @@ postures, breathwork, chakras, mudras, and yogic sleep.
 <main id="deck" class="container section">
 <div class="card-grid">
 <!-- Index Card -->
-<article class="yoga-card" data-category="all">
+<article class="yoga-card" data-category="flows">
 <div class="card-badge">INDEX</div>
 <img src="images/yoga-index.jpg" alt="Yoga and Mindfulness 10-Card Collection
 Index" loading="lazy" />
@@ -241,5 +241,18 @@ btn.addEventListener('click', () => {
 filterButtons.forEach(b => b.classList.remove('active'));
 btn.classList.add('active');
 const filter = btn.dataset.filter;
+let firstVisibleCard = null;
 cards.forEach(card => {
-const categories = card.dataset.category;
+const categories = card.dataset.category.split(/\s+/);
+const isVisible = filter === 'all' || categories.includes(filter);
+card.hidden = !isVisible;
+if (isVisible && firstVisibleCard === null) {
+firstVisibleCard = card;
+}
+});
+if (firstVisibleCard) {
+firstVisibleCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+});
+</script>

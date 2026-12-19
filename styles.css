@@ -137,6 +137,10 @@ body {
  overflow: hidden;
  cursor: pointer;
  transition: transform 0.22s ease, box-shadow 0.22s ease;
+ scroll-margin-top: 84px;
+}
+.yoga-card[hidden] {
+ display: none;
 }
 .yoga-card:hover {
  transform: translateY(-4px);
